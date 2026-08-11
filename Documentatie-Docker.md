@@ -41,3 +41,25 @@ Eens je app aan het lopen is kan je deze niet live updaten, je moet hiervoor je 
 `docker stop <container-id>`
 
 `docker rm <container-id>`
+
+## Dockerfile
+Een dockerfile is de basis bij het gebruiken van images en containers. In de dockerfile staat namelijk een lijst van instructies hoe een bepaalde image moet opgebouwd zijn, het is dus het soort van DNA. In deze file staan commando's regel per regel uitgetypt zodat docker ze ook een per een uitvoert. Deze instucties kunnen bestaan uit welke environment, dependencies, files te gebruiken maar ook welke poort ze moeten gebruiken of welke commando's ze moeten uitvoeren. Hieronder staat een dockerfile lijn per lijn beschreven.
+
+`FROM python:3.13` --- Selecteert de juiste versie van Pyhton
+
+`WORKDIR /usr/local/app` --- Stelt de working directory in
+
+`COPY requirements.txt ./` --- Kopiëert de requirements file
+
+`RUN pip install --no-cache-dir -r requirements.txt` --- Installeert de dependencies voor de app
+
+`COPY src ./src` --- Kopiëert de code
+
+`EXPOSE 8080` --- Stelt poort 8080 in als uitzendpoort
+
+`RUN useradd app` --- Runt het commando om een gebruiker toe te voegen aan de app
+
+`USER app` --- Stelt de gebruiker in
+
+`CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]` --- Voert de gespecifieerde commando's uit
+
