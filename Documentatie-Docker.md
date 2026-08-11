@@ -29,3 +29,15 @@ Om een container te starten gebruik je het commando docker run. Je kan aan dit c
 docker run -d zorgt er bijvoorbeeld voor dat je container in detached mode opstart wat betekend dat hij in de achtergrond draait. Dit zorgt ervoor dat je meerdere containers kan draaien teglijkertijd zonder dat het je terminal blokkeert. Je kan ook de flag -p meegeven waardoor je een parameter moet meegeven die de poort aageeft waarop de container zal draaien. Ten slotte geef je ook de naam van de container mee die je wilt draaien. Een voorbeeld van dit commando is:
 
 `docker run -dp 3000:3000 getting-started`
+
+### Docker ps
+Eens je applicatie loopt kan je natuurlijk ook meerdere apps laten runnen in verschillende containers. Om te bekijken hoeveel containers je hebt lopen kan je gebruik maken van het volgende commando. Hierbij kan je ook de id's zien en de namen van de containers.
+
+`docker ps`
+
+### Docker stop & docker rm
+Eens je app aan het lopen is kan je deze niet live updaten, je moet hiervoor je container even stoppen en heropstarten. Dit doe je door volgende commando's uit te voeren zodat je container stopt en je image verwijdert word. Je hebt hiervoor wel telkens de container id voor nodig, die kan je vind met behulp van het vorige commando.
+
+`docker stop <container-id>`
+
+`docker rm <container-id>`
