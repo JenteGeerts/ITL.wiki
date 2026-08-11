@@ -19,8 +19,13 @@ We kunnen docker best uitleggen adhv een praktisch scenario: je wilt een app die
 6. Je hebt nu Docker Desktop succesvol geïnstalleerd!
 
 ## Basiscommando's
+### Docker build
+Voor je een container kan laten opstarten moet je eerst de container image builden. Door dit commando gaat docker zoeken naar de Dockerfile in je project en gaat die opbouwen adhv de instructies die erin staan. Je geeft ook best een flag -t mee met de naam als parameter zodat de image iets meer leesbaar is. Als laatste geef je ook het pad mee naar de Dockerfile, als de file in je working directory zit typ je gewoon ".".
+
+`docker build -t getting-started .`
+
 ### Docker run
 Om een container te starten gebruik je het commando docker run. Je kan aan dit commando ook een paar flags en parameters meegeven. 
 docker run -d zorgt er bijvoorbeeld voor dat je container in detached mode opstart wat betekend dat hij in de achtergrond draait. Dit zorgt ervoor dat je meerdere containers kan draaien teglijkertijd zonder dat het je terminal blokkeert. Je kan ook de flag -p meegeven waardoor je een parameter moet meegeven die de poort aageeft waarop de container zal draaien. Ten slotte geef je ook de naam van de container mee die je wilt draaien. Een voorbeeld van dit commando is:
 
-docker run -dp 3000:3000 getting-started
+`docker run -dp 3000:3000 getting-started`
