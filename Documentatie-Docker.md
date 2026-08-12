@@ -68,5 +68,31 @@ Docker compose is een tool om verschillende docker containers tegelijkertijd te 
 
 `docker compose up` en `docker compose down`
 
+Een voorbeeld van een docker-compose.yml file die een node app linkt met een sql database waarbij de gegevens opgeslagen blijven in een volume.
+
+`services:` --- Geeft aan dat elke regel onder deze een container aanmaakt
+
+`   web:` --- Definieert de web container
+
+`      build: .` --- Zoekt achter een dockerfile in de huidige directory om een image te bouwen 
+
+`      ports:`
+
+`       - "8080:8080"` --- Geeft aan op welke poort de container moet draaien
+
+`   db:` --- Definieert de database container
+
+`      image: "mysql"` --- Zoekt op docker hub naar een mysql imag
+
+`      environment:` --- Definieert de environment variabelen die worden doorgegeven aan de container
+
+`         MYSQL_ROOT_PASSWORD: password` --- Stelt het root paswoord in 
+
+`      volumes:`
+
+`       - db-data:/foo` --- Verbindt een docker volume met de foo directory in de mysql container
 
 
+`volumes:`
+
+`   db-data:` --- Definieert een docker volume dat docker compose kan beheren 
