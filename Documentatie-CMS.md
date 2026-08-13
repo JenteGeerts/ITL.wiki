@@ -1,0 +1,3 @@
+# Wordpress
+## Inleiding
+In deze wikipagina beschrijf word beschreven hoe je je eigen CMS webpagina host met behulp van docker containers. We maken gebruik van de Wordpress image die je kan vinden op dockerhub. Ik heb deze CMS gekozen omdat ze wereldwijd het meeste gebruikt word dus in het geval dat ik ooit nog eens in contact kom met een CMS dan is de kans groot dat het Wordpress is omdat ongeveer 40% van alle webpaginas gehost worden door Wordpress. Nog een pluspunt hiervan is dat het een relatief simpel CMS is waarvan er ook veel documentatie en ook veel plug-in support bestaat. Achterliggend is Wordpress geschreven in de taal PHP en gebruiken onder andere het witte huis, the new york times en Microsoft News het om hun websites te bouwen. 
